@@ -2,6 +2,8 @@ import {
   Entity,
   ObjectIdColumn,
   Column,
+  CreateDateColumn,
+  UpdateDateColumn,
   BeforeInsert,
   AfterInsert,
   AfterUpdate,
@@ -26,11 +28,23 @@ export class User {
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-call
   @Column()
-  password: string;
+  password?: string;
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+  @Column({ default: 'client' })
+  role: 'admin' | 'client';
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-call
   @Column({ default: false })
   active: boolean;
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+  @CreateDateColumn()
+  createdAt: Date;
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-call
+  @UpdateDateColumn()
+  updatedAt: Date;
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-call
   @BeforeInsert()

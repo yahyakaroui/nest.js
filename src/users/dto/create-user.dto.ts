@@ -1,9 +1,15 @@
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator';
 
 export class CreateUserDto {
-  @IsNotEmpty({ message: 'Le nom d’utilisateur est obligatoire' })
-  username: string;
-
   @IsEmail({}, { message: 'Email invalide' })
   email: string;
+
+  @IsEnum(['admin', 'client'], {
+    message: 'Le rôle doit être "admin" ou "client"',
+  })
+  role: 'admin' | 'client';
+
+  @IsOptional()
+  @IsString()
+  password?: string;
 }
