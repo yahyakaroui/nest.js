@@ -34,7 +34,7 @@ export class UsersService {
 
     const user = this.repo.create({
       ...dto,
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
       role: dto.role ?? 'client',
       active: true,
     });
@@ -130,10 +130,10 @@ export class UsersService {
 
   async countByRole() {
     const results = await this.repo
-      .aggregate<{ _id: string; count: number }>([
-        // eslint-disable-next-line prettier/prettier
-        { $group: { _id: '$role', count: { $sum: 1 } } },
-      ])
+      .aggregate<{
+        _id: string;
+        count: number;
+      }>([{ $group: { _id: '$role', count: { $sum: 1 } } }])
       .toArray();
     return results.map((r) => ({ role: r._id, count: r.count }));
   }

@@ -23,7 +23,7 @@ export class AdminUsersController {
   }
 
   @Get()
-  findAllForAdmin() {
+  findAll() {
     return this.service.findAllWithRoleFilter('admin');
   }
 

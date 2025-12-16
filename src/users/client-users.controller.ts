@@ -8,7 +8,7 @@ export class ClientUsersController {
   constructor(private readonly service: UsersService) {}
 
   @Get()
-  findAllForClient() {
+  findAll() {
     return this.service.findAllWithRoleFilter('client');
   }
 

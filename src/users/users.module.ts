@@ -8,7 +8,6 @@ import { User } from './user.entity';
 import { RoleBasedFieldFilterInterceptor } from './interceptors/role-based-field-filter.interceptor';
 
 @Module({
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
   imports: [TypeOrmModule.forFeature([User])],
   controllers: [UsersController, AdminUsersController, ClientUsersController],
   providers: [UsersService, RoleBasedFieldFilterInterceptor],
